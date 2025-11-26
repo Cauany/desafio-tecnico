@@ -67,7 +67,7 @@ group :test do
   gem "selenium-webdriver"
   
   # RSpec para testes unitários
-  gem "rspec-rails", "~> 6.0"
+  gem "rspec-rails", "~> 8.0"
   gem "factory_bot_rails"
   gem "shoulda-matchers"
   gem "database_cleaner-active_record"
