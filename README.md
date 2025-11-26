@@ -289,3 +289,4 @@ docker compose restart sidekiq
 - **Active Storage** (armazenamento de arquivos)
 - **RSpec** (testes)
 
+# desafio-tecnico
