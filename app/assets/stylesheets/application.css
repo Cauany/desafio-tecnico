@@ -8,3 +8,157 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+:root {
+  --primary: #0f62fe;
+  --gray-100: #f4f4f4;
+  --gray-700: #525252;
+  --gray-900: #161616;
+  --success: #198754;
+  --danger: #c1121f;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--gray-100);
+  margin: 0;
+  color: var(--gray-900);
+}
+
+.container {
+  width: min(960px, 90vw);
+  margin: 0 auto;
+  padding: 1.5rem 0;
+}
+
+.app-header {
+  background-color: #fff;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.app-header h1 {
+  margin: 0 0 0.5rem;
+}
+
+.app-header nav {
+  display: flex;
+  gap: 1rem;
+}
+
+.app-header a {
+  text-decoration: none;
+  color: var(--gray-700);
+  font-weight: 600;
+}
+
+main {
+  min-height: calc(100vh - 120px);
+}
+
+form {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-top: 1rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+textarea {
+  width: 100%;
+  padding: 0.75rem;
+  margin-top: 0.25rem;
+  border: 1px solid #d0d0d0;
+  border-radius: 0.4rem;
+}
+
+input[type="file"] {
+  margin-top: 0.5rem;
+}
+
+button,
+input[type="submit"] {
+  background-color: var(--primary);
+  border: none;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  margin-top: 1.5rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.5rem;
+  background: #fff;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+th,
+td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #e5e5e5;
+  text-align: left;
+}
+
+th {
+  background-color: var(--gray-100);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.825rem;
+  text-transform: capitalize;
+}
+
+.badge.completed {
+  background: rgba(25, 135, 84, 0.15);
+  color: var(--success);
+}
+
+.badge.failed {
+  background: rgba(193, 18, 31, 0.15);
+  color: var(--danger);
+}
+
+.badge.processing {
+  background: rgba(15, 98, 254, 0.15);
+  color: var(--primary);
+}
+
+.badge.queued {
+  background: rgba(82, 82, 82, 0.15);
+  color: var(--gray-700);
+}
+
+.flash {
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.flash.notice {
+  background: rgba(25, 135, 84, 0.2);
+  color: var(--success);
+}
+
+.flash.alert {
+  background: rgba(193, 18, 31, 0.2);
+  color: var(--danger);
+}

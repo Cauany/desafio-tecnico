@@ -1,0 +1,45 @@
+<section>
+  <h2>Logs de processamento</h2>
+  <p>Acompanhe o histórico completo de execuções dos parsers.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Arquivo</th>
+        <th>Status</th>
+        <th>Remetente</th>
+        <th>Assunto</th>
+        <th>Dados extraídos</th>
+        <th>Mensagem</th>
+        <th>Data</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @processing_logs.each do |log| %>
+        <tr>
+          <td><%= log.email_message.raw_email.filename if log.email_message.raw_email.attached? %></td>
+          <td><span class="badge <%= log.status %>"><%= log.status %></span></td>
+          <td><%= log.email_message.sender %></td>
+          <td><%= log.email_message.subject %></td>
+          <td>
+            <% if log.data.present? %>
+              <small>
+                <% log.data.each do |key, value| %>
+                  <div><strong><%= key %>:</strong> <%= value %></div>
+                <% end %>
+              </small>
+            <% else %>
+              <em>-</em>
+            <% end %>
+          </td>
+          <td><%= log.error.presence || "Processado com sucesso" %></td>
+          <td><%= l(log.created_at, format: :short) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <% if @processing_logs.empty? %>
+    <p>Nenhum processamento executado ainda.</p>
+  <% end %>
+</section>

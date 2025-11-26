@@ -1,0 +1,34 @@
+<section>
+  <h2>Enviar arquivo .eml</h2>
+  <p>Selecione um e-mail exportado no formato .eml para ser processado em background.</p>
+
+  <%= form_with model: @email_message, url: uploads_path, html: { multipart: true } do |form| %>
+    <% if @email_message.errors.any? %>
+      <div class="flash alert">
+        <p><strong>Erros encontrados:</strong></p>
+        <ul>
+          <% @email_message.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div>
+      <%= form.label :sender, "Remetente" %>
+      <%= form.text_field :sender, placeholder: "fornecedor@example.com" %>
+    </div>
+
+    <div>
+      <%= form.label :subject, "Assunto" %>
+      <%= form.text_field :subject, placeholder: "Assunto do e-mail (opcional)" %>
+    </div>
+
+    <div>
+      <%= form.label :eml_file, "Arquivo .eml" %>
+      <%= form.file_field :eml_file, accept: ".eml" %>
+    </div>
+
+    <%= form.submit "Enviar para processamento" %>
+  <% end %>
+</section>

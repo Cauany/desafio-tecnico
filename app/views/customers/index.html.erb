@@ -1,0 +1,35 @@
+<section>
+  <h2>Customers processados</h2>
+  <p>Lista dos clientes extraídos automaticamente dos e-mails processados.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>E-mail</th>
+        <th>Telefone</th>
+        <th>Código do produto</th>
+        <th>Assunto</th>
+        <th>E-mails</th>
+        <th>Criado em</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @customers.each do |customer| %>
+        <tr>
+          <td><%= customer.name.presence || "-" %></td>
+          <td><%= customer.email.presence || "-" %></td>
+          <td><%= customer.phone.presence || "-" %></td>
+          <td><%= customer.product_code.presence || "-" %></td>
+          <td><%= customer.subject.presence || "-" %></td>
+          <td><%= customer.email_messages.count %></td>
+          <td><%= l(customer.created_at, format: :short) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <% if @customers.empty? %>
+    <p>Nenhum cliente processado ainda.</p>
+  <% end %>
+</section>

@@ -24,6 +24,24 @@
   </head>
 
   <body>
-    <%= yield %>
+    <header class="app-header">
+      <div class="container">
+        <h1>Processamento de E-mails</h1>
+        <nav>
+          <%= link_to "Upload", new_upload_path %>
+          <%= link_to "Customers", customers_path %>
+          <%= link_to "Logs", processing_logs_path %>
+          <%= link_to "Sidekiq", "/sidekiq", target: "_blank", rel: "noopener" %>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <% flash.each do |type, message| %>
+        <div class="flash <%= type %>"><%= message %></div>
+      <% end %>
+
+      <%= yield %>
+    </main>
   </body>
 </html>
