@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: Cliente Um
+  email: cliente1@example.com
+  phone: "+55 11 99999-1111"
+  product_code: PROD-001
+  subject: Assunto A
+
+two:
+  name: Cliente Dois
+  email: cliente2@example.com
+  phone: "+55 21 99999-2222"
+  product_code: PROD-002
+  subject: Assunto B
